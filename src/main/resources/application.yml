@@ -1,0 +1,36 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:bank
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+app:
+  jwt:
+    # Base secret, at least 32 characters. No default on purpose.
+    secret: ${JWT_SECRET}
+    access-minutes: 15
+    refresh-days: 7
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+app:
+  jwt:
+    secret: dev-only-secret-change-me-0123456789abcdef
+  admin:
+    email: admin@bank.local
+    password: Admin@12345
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bank}
+    username: ${DB_USER:bank}
+    password: ${DB_PASSWORD}
