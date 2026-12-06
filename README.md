@@ -48,3 +48,6 @@ Flyway migrations, rate limiting, audit log, GitHub Actions CI, React frontend, 
 ## Known limitations
 Learning project: no TLS termination, KYC or rate limiting; schema is managed by Hibernate.
 Access tokens stay valid until expiry after logout.
+## Screenshots
+![Login]https://drive.google.com/file/d/1kNCDi8rRY0_YG9mLxyjxEMRe-xzvH1DZ/view?usp=sharing
+![Transfer]https://drive.google.com/file/d/1DvG5A6Ct6-I8e6MvNADiIDcpqD0dDnwr/view?usp=sharing
